@@ -2,16 +2,25 @@
     <section class="login-card">
         <h1>Acessar o Helpdesk</h1>
         <p class="login-subtitle">Informe suas credenciais para acessar o sistema!</p>
-        <form class="login-form">
+        <form [formGroup]="loginForm" class="login-form">
             <div class="form-field">
                 <label for="email">Email</label>
-                <input type="email" name="email" id="email" required maxlength="100" autocomplete="username">
+                <input type="email" formControlName="email" id="email" required maxlength="100" autocomplete="username">
+                @if (loginForm.controls.email.touched && loginForm.controls.email.hasError('required')) {
+                    <small class="field-error">O e-mail é obrigatório.</small>
+                }
+                @if (loginForm.controls.email.touched && loginForm.controls.email.hasError('email')) {
+                    <small class="field-error">Informe um e-mail válido.</small>
+                }
             </div>
             <div class="form-field">
                 <label for="password">Senha</label>
-                <input type="password" name="password" id="password" required maxlength="255" autocomplete="current-password">
+                <input type="password" formControlName="password" id="password" required maxlength="255" autocomplete="current-password">
+                @if (loginForm.controls.password.touched && loginForm.controls.password.hasError('required')) {
+                    <small class="field-error">A senha é obrigatória.</small>
+                }
             </div>
-            <button type="submit" class="login-button">Login</button>
+            <button [disabled]="loginForm.invalid" type="submit" class="login-button">Login</button>
         </form>
     </section>
 </main>

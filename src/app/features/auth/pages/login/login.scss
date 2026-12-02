@@ -81,12 +81,22 @@ h1 {
     transition: background-color 0.2s ease;
 }
 
-.login-button:hover {
+.login-button:not(:disabled):hover {
     background-color: #1d4ed8;
 }
 
-.login-button:active {
+.login-button:not(:disabled):active {
     background-color: #1e40af;
+}
+
+.login-button:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.field-error {
+    color: #dc2626;
+    font-size: 12px;
 }
 
 @media (max-width: 480px) {
