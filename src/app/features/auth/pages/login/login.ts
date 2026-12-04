@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Auth } from '../../services/auth';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -13,6 +14,30 @@ export class Login {
       email: new FormControl('', {nonNullable: true, validators: [Validators.required, Validators.email, Validators.maxLength(100)]}),
       password: new FormControl('', {nonNullable: true, validators: [Validators.required, Validators.maxLength(255)]})
   });
+
+  private readonly auth = inject(Auth);
+  protected loginError = signal('');
+
+  onSubmit() {
+    if(this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched();
+      return;
+    }
+    
+    const dados = this.loginForm.getRawValue();
+    
+    this.loginError.set('');
+
+    this.auth.login(dados).subscribe({
+      next: (response) => {
+        this.auth.saveToken(response.token);
+      },
+      error: (erro) => {
+        const message = erro.status == 401 ? 'E-mail ou senha inválidos.' : 'Não foi possível entrar. Tente novamente.';
+        this.loginError.set(message);
+      }
+    });
+  }
 
 }
 
