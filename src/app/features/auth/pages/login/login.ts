@@ -1,9 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Auth } from '../../services/auth';
+import { RouterLink, Router } from '@angular/router';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   selector: 'app-login',
   styleUrl: './login.scss',
   templateUrl: './login.html',
@@ -16,6 +17,7 @@ export class Login {
   });
 
   private readonly auth = inject(Auth);
+  private readonly router = inject(Router);
   protected loginError = signal('');
 
   onSubmit() {
@@ -31,6 +33,7 @@ export class Login {
     this.auth.login(dados).subscribe({
       next: (response) => {
         this.auth.saveToken(response.token);
+        this.router.navigate(['/dashboard']);
       },
       error: (erro) => {
         const message = erro.status == 401 ? 'E-mail ou senha inválidos.' : 'Não foi possível entrar. Tente novamente.';

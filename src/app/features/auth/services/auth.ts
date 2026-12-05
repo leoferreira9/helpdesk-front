@@ -29,4 +29,8 @@ export class Auth {
     saveToken(token: string): void {
         sessionStorage.setItem(this.tokenKey, token);
     }
+
+    getToken() {
+        return sessionStorage.getItem(this.tokenKey);
+    }
 }
