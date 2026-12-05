@@ -1,0 +1,42 @@
+<main class="register-page">
+    <section class="register-card" aria-labelledby="register-title">
+        <h1 id="register-title">Criar conta</h1>
+
+        <form class="register-form" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+            <div class="form-field">
+                <label for="name">Nome</label>
+                <input id="name" name="name" type="text" required maxlength="150" autocomplete="name" formControlName="name">
+                @if(registerForm.controls.name.touched && registerForm.controls.name.hasError('required')) {
+                    <small class="field-error">O nome é obrigatório.</small>
+                }
+            </div>
+
+            <div class="form-field">
+                <label for="email">E-mail</label>
+                <input id="email" name="email" type="email" required maxlength="100" autocomplete="email" formControlName="email">
+                @if(registerForm.controls.email.touched && registerForm.controls.email.hasError('required')) {
+                    <small class="field-error">O e-mail é obrigatório.</small>
+                }
+
+                @if(registerForm.controls.email.touched && registerForm.controls.email.hasError('email')) {
+                    <small class="field-error">Informe um e-mail válido.</small>
+                }
+            </div>
+
+            <div class="form-field">
+                <label for="password">Senha</label>
+                <input id="password" name="password" type="password" required maxlength="255" autocomplete="new-password" formControlName="password">
+                @if(registerForm.controls.password.touched && registerForm.controls.password.hasError('required')) {
+                    <small class="field-error">A senha é obrigatória.</small>
+                }
+            </div>
+            @if(registerError()) {
+                <small class="field-error">{{ registerError() }}</small>
+            }
+            <button type="submit" class="register-button">Criar conta</button>
+        </form>
+        @if(registerSuccess()) {
+            <small class="register-success">{{ registerSuccess() }}</small>
+        }
+    </section>
+</main>
