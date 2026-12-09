@@ -1,0 +1,95 @@
+.dashboard-page {
+    min-height: 100vh;
+    padding: clamp(20px, 5vw, 56px) clamp(16px, 4vw, 40px);
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+.dashboard-content {
+    max-width: 1120px;
+    margin-inline: auto;
+}
+
+.dashboard-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    font-size: clamp(24px, 4vw, 32px);
+}
+
+.dashboard-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: 16px;
+    margin: 0;
+}
+
+.summary-card {
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid var(--card-accent);
+    border-radius: 12px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.summary-card dt {
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.summary-card dd {
+    margin: 12px 0 0;
+    font-size: 32px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.summary-card--total {
+    --card-accent: #2563eb;
+}
+
+.summary-card--open {
+    --card-accent: #b45309;
+}
+
+.summary-card--in-progress {
+    --card-accent: #0369a1;
+}
+
+.summary-card--resolved {
+    --card-accent: #15803d;
+}
+
+.summary-card--closed {
+    --card-accent: #64748b;
+}
+
+.logout-button {
+    padding: 10px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #334155;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background-color: #f1f5f9;
+}
+
+.logout-button:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}

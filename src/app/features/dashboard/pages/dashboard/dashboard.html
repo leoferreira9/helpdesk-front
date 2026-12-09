@@ -1,1 +1,37 @@
-<p>dashboard works!</p>
+<main class="dashboard-page">
+    <div class="dashboard-content">
+        <header class="dashboard-header">
+            <h1>Painel de chamados</h1>
+            <button type="button" class="logout-button" (click)="logout()">Sair</button>
+        </header>
+
+        @if (summary(); as dados) {
+            <dl class="dashboard-summary" aria-label="Resumo de chamados">
+                <div class="summary-card summary-card--total">
+                    <dt>Total</dt>
+                    <dd>{{ dados.total }}</dd>
+                </div>
+                <div class="summary-card summary-card--open">
+                    <dt>Abertos</dt>
+                    <dd>{{ dados.open }}</dd>
+                </div>
+                <div class="summary-card summary-card--in-progress">
+                    <dt>Em andamento</dt>
+                    <dd>{{ dados.inProgress }}</dd>
+                </div>
+                <div class="summary-card summary-card--resolved">
+                    <dt>Resolvidos</dt>
+                    <dd>{{ dados.resolved }}</dd>
+                </div>
+                <div class="summary-card summary-card--closed">
+                    <dt>Fechados</dt>
+                    <dd>{{ dados.closed }}</dd>
+                </div>
+            </dl>
+        } @else if(summaryError()) {
+            <p>{{ summaryError() }}</p>
+        } @else {
+            <p>Carregando chamados…</p>
+        }
+    </div>
+</main>

@@ -33,4 +33,8 @@ export class Auth {
     getToken() {
         return sessionStorage.getItem(this.tokenKey);
     }
+
+    clearToken() {
+        sessionStorage.removeItem(this.tokenKey);
+    }
 }
