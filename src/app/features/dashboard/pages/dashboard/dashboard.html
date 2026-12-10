@@ -2,7 +2,10 @@
     <div class="dashboard-content">
         <header class="dashboard-header">
             <h1>Painel de chamados</h1>
-            <button type="button" class="logout-button" (click)="logout()">Sair</button>
+            <div class="dashboard-actions">
+                <button type="button" class="logout-button" (click)="logout()">Sair</button>
+                <a class="tickets-link" routerLink="/tickets">Ver chamados</a>
+            </div>
         </header>
 
         @if (summary(); as dados) {

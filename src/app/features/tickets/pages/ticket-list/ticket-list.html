@@ -1,0 +1,19 @@
+<main class="ticket-list-page">
+    <h1>Chamados</h1>
+    @if(loaded()) {
+        @for(ticket of tickets(); track ticket.id) {
+            <article class="ticket-card">
+                <h2>{{ ticket.title }}</h2>
+                <span class="ticket-tag">{{ ticket.status }}</span>
+                <span class="ticket-tag">{{ ticket.priority }}</span>
+            </article>
+        }
+        @empty {
+            <p>Nenhum chamado encontrado.</p>
+        }
+    } @else if (loadError()) {
+        <p> {{ loadError() }} </p>
+    } @else {
+        <p>Carregando chamados...</p>
+    }
+</main>

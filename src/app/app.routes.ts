@@ -3,10 +3,12 @@ import { Login } from './features/auth/pages/login/login';
 import { Register } from './features/auth/pages/register/register';
 import { Dashboard } from './features/dashboard/pages/dashboard/dashboard';
 import { authGuard } from './features/auth/guards/auth-guard';
+import { TicketList } from './features/tickets/pages/ticket-list/ticket-list';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'login', pathMatch: 'full'},
     { path: 'login', component: Login },
     { path: 'register', component: Register },
-    { path: 'dashboard', component: Dashboard, canActivate: [authGuard]}
+    { path: 'dashboard', component: Dashboard, canActivate: [authGuard] },
+    { path: 'tickets', component: TicketList, canActivate: [authGuard] }
 ];
