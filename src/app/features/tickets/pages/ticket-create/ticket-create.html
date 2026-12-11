@@ -1,0 +1,31 @@
+ <h1>Novo chamado</h1>
+<form class="ticket-create-form" [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+    <label for="title">Título</label>
+    <input id="title" type="text" formControlName="title" maxlength="150">
+    @if (formGroup.controls.title.touched && formGroup.controls.title.hasError('required')) {
+        <small class="field-error">O título é obrigatório</small>
+    }
+
+    <label for="description">Descrição</label>
+    <textarea name="description" id="description" formControlName="description" maxlength="10000"></textarea>
+    @if (formGroup.controls.description.touched && formGroup.controls.description.hasError('required')) {
+        <small class="field-error">A descrição é obrigatória</small>
+    }
+    
+    <label for="priority">Prioridade</label>
+    <select name="priority" id="priority" formControlName="priority">
+        <option value="">Selecione uma prioridade</option>
+        <option value="LOW">BAIXA</option>
+        <option value="MEDIUM">MÉDIA</option>
+        <option value="HIGH">ALTA</option>
+        <option value="URGENT">URGENTE</option>
+    </select>
+    @if (formGroup.controls.priority.touched && formGroup.controls.priority.hasError('required')) {
+        <small class="field-error">A prioridade é obrigatória</small>
+    }
+
+    @if (createError()) {
+        <p class="form-error">{{ createError() }}</p>
+    }
+    <button type="submit" [disabled]="saving()">Criar chamado</button>
+</form>

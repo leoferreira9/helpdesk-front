@@ -43,3 +43,35 @@
     font-size: 12px;
     font-weight: 600;
 }
+
+.ticket-list-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.ticket-list-header h1 {
+    margin: 0;
+}
+
+.new-ticket-link {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background-color: #2563eb;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.new-ticket-link:hover {
+    background-color: #1d4ed8;
+}
+
+.new-ticket-link:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}

@@ -4,10 +4,10 @@ import { OnInit } from '@angular/core';
 import { TicketService } from '../../services/ticket-service';
 import { Ticket } from '../../models/ticket';
 import { Auth } from '../../../auth/services/auth';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [ RouterLink ],
   selector: 'app-ticket-list',
   styleUrl: './ticket-list.scss',
   templateUrl: './ticket-list.html',

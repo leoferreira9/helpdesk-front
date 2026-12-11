@@ -1,5 +1,8 @@
 <main class="ticket-list-page">
-    <h1>Chamados</h1>
+    <header class="ticket-list-header">
+        <h1>Chamados</h1>
+        <a class="new-ticket-link" routerLink="/tickets/new">Criar chamado</a>
+    </header>
     @if(loaded()) {
         @for(ticket of tickets(); track ticket.id) {
             <article class="ticket-card">

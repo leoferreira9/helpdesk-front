@@ -1,0 +1,76 @@
+:host {
+    display: block;
+    min-height: 100vh;
+    padding: clamp(20px, 5vw, 56px) 16px;
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+h1,
+.ticket-create-form {
+    max-width: 640px;
+    margin-inline: auto;
+}
+
+h1 {
+    margin-block: 0 16px;
+    font-size: clamp(24px, 4vw, 32px);
+}
+
+.ticket-create-form {
+    display: grid;
+    gap: 12px;
+    padding: clamp(16px, 4vw, 28px);
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background-color: #fff;
+
+    label {
+        font-weight: 600;
+    }
+
+    input,
+    textarea,
+    select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background-color: #fff;
+        color: inherit;
+        font: inherit;
+    }
+
+    textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    button {
+        justify-self: start;
+        padding: 10px 16px;
+        border: 0;
+        border-radius: 8px;
+        background-color: #2563eb;
+        color: #fff;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+
+        &:hover {
+            background-color: #1d4ed8;
+        }
+    }
+
+    :focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+    }
+}
+
+.field-error,
+.form-error {
+    margin: 0;
+    color: #b91c1c;
+    font-size: 14px;
+}
