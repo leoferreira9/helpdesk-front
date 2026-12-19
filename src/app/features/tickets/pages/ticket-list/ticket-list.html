@@ -6,7 +6,7 @@
     @if(loaded()) {
         @for(ticket of tickets(); track ticket.id) {
             <article class="ticket-card">
-                <h2>{{ ticket.title }}</h2>
+                <h2><a [routerLink]="['/tickets', ticket.id]">{{ ticket.title }}</a></h2>
                 <span class="ticket-tag">{{ ticket.status }}</span>
                 <span class="ticket-tag">{{ ticket.priority }}</span>
             </article>

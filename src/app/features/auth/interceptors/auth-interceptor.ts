@@ -6,11 +6,9 @@ import { environment } from '../../../../environments/environment';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const token = inject(Auth).getToken();
+  const baseUrl = environment.apiUrl + '/api/v1/'
 
-  const summaryUrl = environment.apiUrl + '/api/v1/dashboard/summary';
-  const ticketsUrl = environment.apiUrl + '/api/v1/tickets';
-
-  if(!token || (req.url !== summaryUrl && req.url !== ticketsUrl)) {
+  if(!token || !req.url.startsWith(baseUrl)) {
     return next(req);
   }
 

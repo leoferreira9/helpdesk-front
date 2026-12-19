@@ -1,0 +1,16 @@
+<main>
+    <a routerLink="/tickets">Voltar aos chamados</a>
+    @if (ticket(); as dados) {
+        <h1>{{ dados.title }}. </h1>
+        <div>
+            <p><strong>Descrição:</strong> {{ dados.description }}</p>
+            <p><strong>Status:</strong> {{ dados.status }}</p>
+            <p><strong>Prioridade:</strong> {{ dados.priority }}</p>
+            <p><strong>Solicitante:</strong> {{ dados.requesterName }}</p>
+        </div>
+    } @else if (loadError()) {
+        <p>{{ loadError() }}</p>
+    } @else {
+        <p>Carregando chamado...</p>
+    }
+</main>
