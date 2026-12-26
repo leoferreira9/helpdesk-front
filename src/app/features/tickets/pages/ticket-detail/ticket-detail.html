@@ -8,6 +8,23 @@
             <p><strong>Prioridade:</strong> {{ dados.priority }}</p>
             <p><strong>Solicitante:</strong> {{ dados.requesterName }}</p>
         </div>
+        <section>
+            <h2>Comentários</h2>
+            @if(commentsLoaded()) {
+                @for(comment of comments(); track $index) {
+                    <article>
+                        <strong>{{ comment.userName }}</strong>
+                        <p>{{ comment.comment }}</p>
+                    </article>
+                } @empty {
+                    <p>Nenhum comentário.</p>
+                }
+            } @else if(commentsError()) {
+                <p>{{ commentsError() }}</p>
+            } @else {
+                <p>Carregando comentários...</p>
+            }
+        </section>
     } @else if (loadError()) {
         <p>{{ loadError() }}</p>
     } @else {

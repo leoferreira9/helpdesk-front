@@ -3,6 +3,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TicketService } from '../../services/ticket-service';
 import { Ticket } from '../../models/ticket';
 import { Auth } from '../../../auth/services/auth';
+import { TicketComment } from '../../models/ticket-comment';
 
 
 @Component({
@@ -18,6 +19,10 @@ export class TicketDetail implements OnInit {
   protected readonly loadError = signal("");
   protected readonly auth = inject(Auth);
   protected readonly router = inject(Router);
+  protected readonly comments = signal<TicketComment[]>([])
+  protected readonly commentsLoaded = signal(false);
+  protected readonly commentsError = signal('');
+
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
@@ -27,7 +32,10 @@ export class TicketDetail implements OnInit {
     }
 
     this.ticketService.getTicketById(id).subscribe({
-      next: (response) => this.ticket.set(response),
+      next: (response) => {
+        this.ticket.set(response);
+        this.loadComments(id);
+      },
       error: (erro) => {
          this.loadError.set("Não foi possível carregar o chamado.")
         
@@ -48,4 +56,20 @@ export class TicketDetail implements OnInit {
     })
   }
 
+  loadComments(ticketId: string) {
+    this.ticketService.getComments(ticketId).subscribe({
+      next: (comments) => {
+        this.comments.set(comments);
+        this.commentsLoaded.set(true);
+      },
+      error: (erro) => {
+        if(erro.status == 401) {
+          this.auth.clearToken();
+          this.router.navigate(['/login'])
+        } else {
+          this.commentsError.set("Não foi possível carregar os comentários.")
+        }
+      }
+    })
+  }
 }
