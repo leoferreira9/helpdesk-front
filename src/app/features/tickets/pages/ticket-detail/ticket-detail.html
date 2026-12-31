@@ -24,6 +24,25 @@
             } @else {
                 <p>Carregando comentários...</p>
             }
+
+            @if(dados.status !== 'CLOSED') {
+                <form [formGroup]="commentForm" (ngSubmit)="onCommentSubmit()" class="comment-form">
+                    <label for="comment">Novo comentário</label>
+                    <textarea id="comment" formControlName="comment" maxlength="200" rows="4"></textarea>
+                    @if (commentForm.controls.comment.touched && commentForm.controls.comment.hasError('required')) {
+                        <small class="field-error">O comentário é obrigatório.</small>
+                    }
+                    @if (commentForm.controls.comment.touched && commentForm.controls.comment.hasError('maxlength')) {
+                        <small class="field-error">O comentário deve ter no máximo 200 caracteres.</small>
+                    }
+                    @if (createCommentError()) {
+                        <p class="form-error" role="alert">{{ createCommentError() }}</p>
+                    }
+                    <button type="submit" [disabled]="savingComment()">
+                        {{ savingComment() ? 'Enviando...' : 'Enviar comentário' }}
+                    </button>
+                </form>
+            }
         </section>
     } @else if (loadError()) {
         <p>{{ loadError() }}</p>
